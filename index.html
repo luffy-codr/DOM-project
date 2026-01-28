@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <section class="allElems">
+          <div class="nav-bar">
+              <div class="nav-logo active">
+                <h1>Productivity App</h1>
+              </div> <!-- nav-logo end -->
+              <div class="nav-right">
+                  <div id="apiKeyBox" style="display: none">
+                        <h3>Enter your Weather API Key</h3>
+                        <input type="text" id="apiKeyInput" placeholder="Enter API key" />
+                        <button id="saveApiKey">Save</button>
+                  </div>
+              </div> <!-- nav-right end -->
+              <img src="./images/box-top.png" alt="" /> <!--hover image -->
+          </div> <!-- nav-bar end -->
+          <div class="main">
+              <div class="elm todo active" id="0">
+                  <h1>To-Do List</h1>
+                  <p>Task. Focus. Achive</p>
+                  <img src="./images/bg-luffy-zoro-.png" alt="" />
+              </div> <!-- todo end -->
+              <div class="elm daily-planner active" id="1">
+                      <h1>✔Daily Planner</h1>
+                      <p>Do something meaningful today</p>
+                      <img src="./images/bg-luffy-planer.png" alt="" />
+              </div> <!-- daily-planner end -->
+              <div class="elm pomodoro active" id="2">
+                      <h1>Pomodoro</h1>
+                      <p>Work. Break. Repeat</p>
+                      <img src="./images/bg-luffy-laugh.png" alt="" />
+              </div> <!-- pomodoro end -->
+              <div class="elm motivation active" id="3">
+                      <h1>Motivation</h1>
+                      <p>A little push for today</p>
+                      <img src="./images/bg-shank.png" alt="" />
+              </div><!-- motivation end -->
+              <div class="elm clock active">
+                      <h1>Clock</h1>
+                    <div class="timeBox" id="liveTime">
+                        <!-- <span class="hours"></span>
+                        <span class="minutes"></span>
+                       <span class="seconds"></span>
+                      <span class="ampm"></span> -->
+                    </div>
+                    <div class="dateBox" id="liveDate">
+                       <!-- <h2 class="days"></h2>
+                        <p class="date"></p>
+                      <h2 class="month"></h2>
+                      <p class="year"></p> -->
+                   </div>
+             </div> <!-- clock end -->
+              <div class="elm music-player active">
+                    <h1>🎧Music Player</h1>
+                    <div class="cover"></div>
+                    <h2 id="title"></h2>
+                    <audio id="audio"></audio>
+                  <div class="progress-container" id="progress-container">
+                     <div class="progress" id="progress"></div>
+                  </div>
+
+                  <div class="time">
+                      <div id="current">- : -</div>
+                      <div id="duration">- : -</div>
+                 </div>
+
+                 <div class="controls">
+                      <button id="prev"><</button>
+                      <button id="play">O</button>
+                     <button id="next">></button>
+                  </div>
+              </div> <!-- music-player end -->
+         </div> <!-- main end -->
+      </section> <!-- section allElems end -->
+      <section class="fullElem todo-fullPage">
+        <button class="back" id="0">Close</button> <!-- back button -->
+        <h2>Your Personalised Task List</h2>
+        <div class="todo-container">
+          <div class="addTask">
+            <form>
+              <input id="taskInput" type="text" placeholder="Enter Task" />
+              <textarea placeholder="Enter Details" name="" id=""  cols="30"  rows="10" ></textarea>
+              <div class="mark-imp">
+                 <input type="checkbox" name="" id="checkbox" />
+                  <label for="checkbox">Mark as Important!</label>
+              </div>
+              <button>Add Task</button>
+            </form><!-- form end -->
+          </div> <!-- addTask end -->
+          <img src="./images/box-top2.png" alt="" />
+          <div class="allTask">
+            <!-- <div class="task">
+                <h5>code kro</h5>
+                <button>Mark as Done</button>
+              </div> -->
+          </div> <!-- allTask end -->
+        </div><!-- todo-container end -->
+      </section> <!-- todo-fullPage end -->
+      <section class="fullElem daily-planner-fullPage">
+        <button class="back" id="1">Close</button>
+        <h2>Plan your day too be more Productive</h2>
+        <div class="day-planner"></div>
+      </section> <!-- daily-planner-fullPage end -->
+      <section class="fullElem pomodoro-fullPage">
+        <button class="back" id="2">Close</button>
+        <h2>Study with me!</h2>
+        <h4 class="session">Work Session</h4>
+        <div class="pomo-timer">
+          <h1>25 : 00</h1>
+          <button class="start-timer">Start</button>
+          <button class="pause-timer">Pause</button>
+          <button class="reset-timer">Reset</button>
+        </div>
+      </section> <!-- pomodoro-fullPage end -->
+      <section class="fullElem motivation-fullPage">
+            <button class="back" id="3">Close</button>
+            <div class="motivation-fullPage-container">
+                 <div class="motivation-container">
+                     <div class="motivation-wrapper">
+                            <div class="motivation-1">
+                               <h2>Quote of the Day</h2>
+                            </div> <!-- motivation-1 end -->
+                            <div class="motivation-2">
+                                <img id="img-1" src="./images/icons8-quote-100.png" alt="" />
+                                <h1></h1> <!-- quote text -->
+                                <img id="img-2" src="./images/icons8-quote-100-2.png" alt="" />
+                           </div><!-- motivation-2 end -->
+                           <div class="motivation-3">
+                             <h5></h5>
+                           </div><!-- motivation-3 end -->
+                     </div><!-- motivation-wrapper end -->
+                </div><!-- motivation-container end -->
+            </div><!-- motivation-fullPage-container end -->
+      </section>  <!-- motivation-fullPage end -->
+    </main><!-- main end -->
+    <right class="right-Weather">
+      <section>
+        <div class="Weather">
+          <div class="Weather-bg">
+            <h2>20°C</h2>
+            <h4>Light rain</h4>
+            <h3 class="location">Bhagalpur, IN</h3>
+          </div><!-- Weather-bg end -->
+          <h3 class="precipitation">Precipitation: 35%</h3>
+          <h3 class="humidity">Humidity: 49%</h3>
+          <h3 class="wind">Wind: 10 kmh</h3>
+          <h3 class="windDir"></h3>
+          <h3 class="feelslike"></h3>
+        </div> <!-- Weather end -->
+      </section> <!-- Weather section end -->
+    </right><!-- right-Weather end -->
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

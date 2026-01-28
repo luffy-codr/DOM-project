@@ -1,0 +1,778 @@
+@font-face {
+  font-family: f2;
+  src: url(./font/Diary\ Santa.ttf);
+}
+@font-face {
+  font-family: f3;
+  src: url(./font/Aesthetic\ Violet.otf);
+}
+@font-face {
+  font-family: f5;
+  src: url(./font/The\ Simple\ Life.otf);
+}
+
+:root {
+  --font-color: #ffffff;
+  --background-color: linear-gradient(45deg, blue, red, white);
+  --border-radius: 32px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body,
+html {
+  height: 100%;
+  width: 100%;
+}
+body {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 20vh 1fr;
+  background: var(--background-color);
+  grid-template-areas:
+    "nav-bar"
+    "main";
+  padding-top: 10px;
+  gap: 2rem;
+  background-image: url(https://i.pinimg.com/1200x/59/61/38/596138beb239ada8aab67dbb4e288be7.jpg);
+  background-position: center;
+  background-size: cover;
+}
+.nav-bar {
+  position: relative;
+  grid-area: nav-bar;
+  width: 100%;
+  height: 10vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 3rem;
+  color: var(--font-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border-radius: var(--border-radius);
+  font-family: f3;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  overflow-y: hidden;
+}
+.nav-bar img {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  transform: translate(45%, 102%);
+  object-fit: contain;
+  transition: transform 0.6s ease;
+}
+.nav-bar:hover img {
+  transform: translate(45%, 8%);
+}
+#apiKeyBox {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  font-size: 12px;
+  font-family: f2;
+  color: white;
+}
+#apiKeyBox h3{
+  margin-bottom:6px;
+}
+#apiKeyBox input{
+  margin-right:6px;
+  width: 200px;
+  padding: 6px 12px ;
+  border-radius: 12px;
+}
+#apiKeyBox button{
+  border:none;
+  outline:none;
+  padding: 6px 12px ;
+  border-radius: 12px;
+}
+.main {
+  grid-area: main;
+  width: 100%;
+  margin-top: 2em;
+  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 20vw);
+  grid-template-rows: repeat(2, 1fr);
+  grid-template-areas:
+    "todo clock pomodoro"
+    "daily-planner music-player motivation";
+  font-size: 12px;
+  color: var(--font-color);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  align-items: center;
+  justify-items: center;
+  padding: 3vh 8vw;
+}
+.elm p {
+  align-items: center;
+  font-family: f2;
+  font-size: 20px;
+     color: #b7b3b3;
+}
+
+.elm h1 {
+  text-align: center;
+  align-items: flex-start;
+  justify-content: flex-start;
+  font-family: f1;
+  padding: 12px;
+  background-clip: text;
+  color: rgb(48,46,46);
+}
+.elm img {
+  transform: translate(-10px, 120px);
+  transition: transform 0.6s ease;
+}
+.elm:hover img {
+  transform: translateY(0px);
+}
+
+.todo {
+  grid-area: todo;
+  position: relative;
+}
+.clock {
+  grid-area: clock;
+}
+.pomodoro {
+  grid-area: pomodoro;
+}
+.daily-planner {
+  grid-area: daily-planner;
+}
+.motivation {
+  grid-area: motivation;
+}
+.music-player {
+  grid-area: music-player;
+  text-align: center;
+  cursor: auto !important;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+.music-player .cover {
+  width: 120px;
+  height:120px;
+  border-radius: 50%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.music-player #title{
+  color:    #b7b3b3;
+  font-size: 12px;
+  font-family: f5;
+}
+
+.main img {
+  width: 50%;
+  height: 50%;
+  object-fit: contain;
+  object-position: center;
+  position: absolute;
+  bottom: -4%;
+  right: 0%;
+}
+
+.elm {
+  width: 100%;
+  height: 38vh;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: var(--border-radius);
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-theme button {
+  padding: 6px 8px;
+  height: 36px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  font-family: f2;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.btn-theme button:hover {
+  background: var(--background-color);
+}
+
+.active:active,
+.btn-theme:active {
+  transform: scale(0.92);
+}
+
+.fullElem {
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  background-color: #7a4e2d;
+  color: rgb(239, 236, 236);
+  top: 0;
+  left: 0;
+  /* padding: 2rem; */
+}
+
+.back {
+  position: absolute;
+  right: 5%;
+  top: 5%;
+  background-color: rgba(250, 19, 19, 0.601);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: f2;
+  border: none;
+  cursor: pointer;
+  color: rgb(238, 236, 236);
+  transition: transform 0.3s ease;
+  z-index: 4;
+}
+.back:active {
+  transform: scale(0.9);
+}
+
+.todo-fullPage {
+  display: none;
+  font-family: f2;
+  align-items: center;
+  color: var(--font-color);
+  background-image: url(./images/bg-luffy.jpg);
+  background-position: center;
+  background-size: cover;
+}
+.todo-fullPage h2 {
+  font-size: 38px;
+  font-weight: 900;
+  text-align: center;
+  font-family: f4;
+  color: white;
+}
+
+.todo-fullPage .todo-container {
+  height: 88%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* background-color:#7a4e2d; */
+  margin-top: 28px;
+  position: relative;
+}
+.todo-fullPage .todo-container .addTask {
+  width: 33%;
+  height: 100%;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  color: var(--font-color);
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+.todo-container img {
+  position: absolute;
+  width: 50%;
+  height: 18%;
+  object-fit: contain;
+  object-position: center;
+  transform: translate(-20%, -82%);
+  transition:
+    transform 0.6s ease,
+    all 0.6s ease;
+  z-index: -1;
+}
+.todo-container:hover img {
+  transform: translate(-20%, -320%);
+  z-index: 0;
+}
+
+.todo-fullPage .todo-container .addTask form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 26px;
+  gap: 16px;
+}
+.todo-container .addTask form #taskInput,
+.todo-container .addTask form textarea,
+.todo-container .addTask form button {
+  padding: 10px 25px;
+  width: 100%;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--font-color);
+  backdrop-filter: blur(10px);
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  font-family: f3;
+}
+.todo-container .addTask form button {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease;
+  font-size: 20px;
+  font-family: f5;
+  cursor: pointer;
+  font-weight: 500;
+}
+.todo-container .addTask form button:active {
+  transform: scale(0.92);
+}
+
+.todo-fullPage .todo-container .allTask {
+  width: 65%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  background-image: url(./images/bg-luffy-pose.png);
+  background-size: 20%;
+  background-position: right bottom;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 30px;
+  gap: 12px;
+  overflow-y: auto;
+}
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background-color: aquamarine;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+}
+.task h5 {
+  color: var(--font-color);
+  font-size: 26px;
+  font-family: f3;
+  align-items: center;
+  gap: 20px;
+}
+.task h5 span {
+  background-color: rgba(255, 0, 0, 0.68);
+  color: white;
+  font-size: 8px;
+  padding: 3px 6px;
+  border-radius: 24px;
+}
+.task h5 span.true {
+  opacity: 1;
+}
+.task h5 span.false {
+  opacity: 0;
+}
+.task button {
+  padding: 8px 20px;
+  color: rgb(255, 255, 255);
+  background-color: rgba(0, 139, 5, 0.59);
+  backdrop-filter: blur(10px);
+  border-radius: 5px;
+  font-size: 12px;
+  font-family: f5;
+  border: none;
+  transition: transform 0.3s ease;
+}
+.mark-imp {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 24px;
+  padding: 0px 10px;
+  color: var(--font-color);
+}
+.mark-imp input {
+  scale: 1.6;
+}
+.mark-imp label {
+  scale: 1.2;
+}
+.task button:active {
+  transform: scale(0.92);
+}
+
+.daily-planner-fullPage h2 {
+  text-align: center;
+  font-size: 45px;
+  margin-bottom: 1rem;
+  font-family: f3;
+}
+.daily-planner-fullPage {
+  background-image: url(https://i.pinimg.com/736x/cf/57/07/cf5707523378effa01b4ffc8fd47e2e8.jpg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  align-items: center;
+}
+
+.daily-planner-fullPage .day-planner {
+  height: 85%;
+  width: 100%;
+  border-radius: 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  padding: 22px 40px;
+  overflow-y: scroll;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+}
+
+.day-planner::-webkit-scrollbar {
+  display: none;
+}
+
+.day-planner-time {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 49%;
+}
+.day-planner-time p {
+  position: absolute;
+  top: 1%;
+  left: 1%;
+  font-size: 10px;
+  color: rgb(0, 0, 0);
+  font-family: f3;
+}
+.day-planner-time input {
+  padding: 14px 20px;
+  width: 100%;
+  color: rgb(255, 255, 255);
+  outline: none;
+  border-radius: 5px;
+  border: none;
+  font-size: 18px;
+  font-family: f3;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+#title {
+  font-family: f3;
+  color: black;
+  opacity: 0.8;
+}
+.progress-container {
+  width: 100%;
+  height: 2%;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-top: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+.progress-container:hover {
+  height: 4%;
+}
+
+.progress {
+  width: 0%;
+  height: 100%;
+  background-color: #ffffff;
+  border-radius: 4px;
+}
+.controls {
+  position: absolute;
+  bottom: 0%;
+  font-size: 12px;
+}
+.controls button {
+  font-family: f2;
+  font-size: 22px;
+  margin: 8px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: rgb(0, 0, 0);
+  transition: transform 0.3s ease;
+}
+.controls button:active {
+  transform: scale(0.88);
+}
+.time {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  width: 100%;
+  margin-top: 4px;
+  margin-left: 4px;
+  margin-right: 4px;
+  font-family: f3;
+      color: #b7b3b3;
+}
+div#liveTime {
+  display: flex;
+  position: absolute;
+  top: 80%;
+  height: 5vh;
+  width: 100%;
+  font-size: 1.2rem;
+  font-family: "f5";
+  /* text-align: center; */
+  padding: 10px 24px;
+  justify-content: center;
+  gap: 2px;
+      color: #b7b3b3;
+}
+.dateBox {
+  display: flex;
+  margin-top: 16px;
+  justify-content: center;
+  font-family: f2;
+  font-size: 1.2rem;
+      color: #b7b3b3;
+}
+.month {
+  rotate: 270deg;
+      color: #b7b3b3;
+}
+.days {
+  position: absolute;
+  top: 65%;
+      color: #b7b3b3;
+}
+.motivation-fullPage-container {
+  width: 100%;
+  height: 100%;
+  background: rgba(219, 213, 213, 0.425);
+  backdrop-filter: blur(4px);
+  /* background-color: rgb(202, 49, 49); */
+}
+
+.motivation-fullPage {
+  background-image: url(https://i.pinimg.com/736x/f6/be/e5/f6bee5f67db03e53d1c9ff12c41ccf42.jpg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  /* position: relative; */
+}
+.motivation-fullPage .motivation-container {
+  width: 550px;
+  height: 300px;
+  color: black;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 12px;
+  background: rgba(110, 110, 110, 0.144);
+  backdrop-filter: blur(4px);
+}
+
+.motivation-fullPage .motivation-container::after {
+  content: "";
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  /* background-color: #e20e0e; */
+  border-radius: 12px;
+  scale: 1.15;
+  z-index: 8;
+  filter: blur(150px);
+}
+
+.motivation-fullPage .motivation-container .motivation-wrapper {
+  z-index: 10;
+  width: 100%;
+  /* background-color:rgb(19, 219, 152); */
+  border-radius: 12px;
+  position: absolute;
+  padding: 12px;
+  /* filter: blur(150px); */
+}
+.motivation-1 {
+  padding: 20px;
+  /* border-radius: 12px; */
+}
+.motivation-1 h2 {
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+.motivation-2 {
+  padding: 60px;
+  border-bottom: 2px solid black;
+  border-top: 2px solid black;
+}
+.motivation-2 h1 {
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+.motivation-3 {
+  text-align: end;
+}
+.motivation-3 h5 {
+  padding: 10px;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+#img-1 {
+  position: absolute;
+  top: 29%;
+  left: 85%;
+  width: 10%;
+  rotate: 15deg;
+  opacity: 0.6;
+}
+#img-2 {
+  position: absolute;
+  bottom: 24%;
+  left: 1%;
+  width: 9%;
+  rotate: 15deg;
+  opacity: 0.6;
+}
+
+.pomodoro-fullPage {
+
+  background-image: url(https://i.pinimg.com/1200x/08/f7/4a/08f74aaa10832cef52ebc449db83de27.jpg
+  );
+    background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  /* position: relative; */
+}
+
+.pomodoro-fullPage h2 {
+  font-size: 50px;
+  padding: 16px 32px;
+  font-family: f2;
+}
+
+.pomodoro-fullPage .pomo-timer {
+  position: absolute;
+  width: 50vw;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  background: rgba(110, 110, 110, 0.144);
+  backdrop-filter: blur(4px);
+  border-radius: 12px;
+}
+
+.pomo-timer h1 {
+  font-size: 170px;
+  font-family: f5;
+}
+.pomo-timer button {
+  background-color: #fff;
+  padding: 10px 22px;
+  font-size: 18px;
+  margin: 10px;
+  border: none;
+  border-radius: 12px;
+  color: #f5e6d3;
+
+  font-family: f5;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(255, 120, 0, 0.35));
+}
+.pomodoro-fullPage .session {
+  position: absolute;
+  top: 12%;
+  transform: translate(-50%, 0);
+  left: 50%;
+  padding: 10px 20px;
+  font-size: 30px;
+  border-radius: 5px;
+  background: rgba(195, 247, 99, 0.342);
+  backdrop-filter: blur(4px);
+  font-family: f1;
+}
+
+.right-Weather{
+    position: absolute;
+    width: 20vw;
+    height: 78vh;
+    top: 18%;
+    right: 9%;
+    background-color: red;
+     background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border-radius: 32px;
+}
+.Weather-bg{
+  width: 100%;
+  height: 100%;
+  padding-top:60px;
+  padding-right:28px;
+  padding-bottom: 16px;
+  border-radius: 32px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.Weather-bg h2,.Weather-bg h4,.Weather-bg h3{
+  font-size: 22px;
+  font-family: f5;
+  color:  #b7b3b3;
+}
+
+.Weather span{
+  font-size: 20px;
+  color: #b7b3b3;
+  font-family: f5;
+}
+.Weather img{
+  object-fit: cover;
+  width: 30px;
+  height: 30px;
+  margin: 2px;
+}
+.Weather{
+  display: flex;
+  flex-direction: column;
+}
+.Weather h3{
+  padding: 14px;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    border-radius: 12px;
+    color: #252525;
+    font-family: f2;
+    font-family: 10px;
+}
