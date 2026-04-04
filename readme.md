@@ -19,12 +19,11 @@ This project is created purely for learning and practice purposes.
 
     🌤️ Live Weather (WeatherAPI)
 
-
 🌤️ Weather API – How it Works (No API key in repo 🔐)
 
- This project does NOT contain any hardcoded API key.
+This project does NOT contain any hardcoded API key.
 
-  👉 First Time Use:
+👉 First Time Use:
 
       1.  Open the project in browser
 
@@ -41,7 +40,7 @@ This project is created purely for learning and practice purposes.
 
 🔁 Want to change API key?
 
-Just clear browser localStorage.
+Just clear browser localStorage simple.
 
 🔑 Get Your Free Weather API Key
 
@@ -143,3 +142,4 @@ This project includes a custom-built Quote API created by me using a JSON file a
 
      himanshu /luffy-codr
     Learning Web Development 🚀
+
